@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Dashboard · SmartHealth{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end mb-4"><div><span class="eyebrow">OVERVIEW</span><h2 class="fw-bold mt-1">Hello, {{ current_user.name.split(' ')[0] }} 👋</h2><p class="text-muted mb-0">Here is your personal checkup summary.</p></div><a class="btn btn-primary mt-3 mt-md-0" href="{{ url_for('checkup') }}">＋ New checkup</a></div>
+<div class="row g-3 mb-4">
+ <div class="col-md-4"><div class="stat-card"><div class="stat-label">Total checkups</div><div class="stat-number">{{ total }}</div><div class="stat-foot">Saved in your account</div></div></div>
+ <div class="col-md-4"><div class="stat-card"><div class="stat-label">Latest BMI</div><div class="stat-number">{{ '%.1f'|format(latest.bmi) if latest else '—' }}</div><div class="stat-foot">{{ 'Latest recorded value' if latest else 'Complete your first checkup' }}</div></div></div>
+ <div class="col-md-4"><div class="stat-card"><div class="stat-label">Latest weight</div><div class="stat-number">{{ '%.1f kg'|format(latest.weight) if latest else '—' }}</div><div class="stat-foot">{{ latest.date.strftime('%d %b %Y') if latest else 'No records yet' }}</div></div></div>
+</div>
+<div class="row g-3"><div class="col-lg-8"><div class="panel-card h-100"><div class="d-flex justify-content-between"><h5 class="fw-bold">Measurement trends</h5><span class="text-muted small">All saved checkups</span></div>
+{% if total %}<canvas id="healthChart" height="115"></canvas>{% else %}<div class="empty-state">Your trend chart will appear after your first checkup.</div>{% endif %}
+</div></div><div class="col-lg-4"><div class="panel-card h-100"><h5 class="fw-bold">Recent checkups</h5>
+{% for item in recent %}<div class="history-mini"><div><strong>{{ item.date.strftime('%d %b %Y') }}</strong><div class="small text-muted">{{ item.weight }} kg · BMI {{ '%.1f'|format(item.bmi) }}</div></div><a href="{{ url_for('report', checkup_id=item.id) }}" class="small">PDF</a></div>{% else %}<div class="empty-state">No checkups yet. Start by recording your first one.</div>{% endfor %}
+<a href="{{ url_for('history') }}" class="btn btn-outline-primary btn-sm w-100 mt-3">View full history</a></div></div></div>
+<div class="alert alert-light border mt-4 small mb-0">BMI is a screening measure and has limitations. Adult BMI categories are not intended for children or as an individual diagnosis.</div>
+{% endblock %}
+{% block scripts %}{% if total %}<script>window.healthChartData = {{ chart_data|safe }};</script>{% endif %}{% endblock %}

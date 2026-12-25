@@ -1,0 +1,15 @@
+:root{--navy:#123b50;--blue:#176b87;--teal:#18a99a;--pale:#eaf6f8;--ink:#203746;--muted:#6d808b}
+body{background:#f5f9fb;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.site-nav{background:linear-gradient(100deg,#123b50,#176b87);box-shadow:0 3px 15px #123b5018}.navbar-brand{letter-spacing:.2px}
+.hero{background:linear-gradient(115deg,#e8f6f8,#f5fbfc);border:1px solid #d9edf0;overflow:hidden}.hero h1{color:var(--navy);max-width:680px}.hero .lead{color:#56707e;max-width:620px}
+.eyebrow{font-size:.72rem;letter-spacing:1.7px;font-weight:800;color:var(--teal)}
+.hero-visual{background:white;border:1px solid #dcecef;border-radius:24px;padding:32px;text-align:center;box-shadow:0 16px 40px #1b61700d}.pulse-icon{width:90px;height:90px;border-radius:26px;background:#e4f7f4;color:#149d91;display:grid;place-items:center;font-size:3rem;margin:0 auto 20px}
+.feature-card,.stat-card,.panel-card,.auth-card{background:white;border:1px solid #e2ebef;border-radius:16px;padding:22px;box-shadow:0 5px 20px #163b5010}.feature-card{height:100%}.feature-card p{color:var(--muted);margin:0}.feature-icon{font-size:1.8rem;color:var(--teal);margin-bottom:12px}
+.stat-card{height:100%;border-top:3px solid var(--teal)}.stat-label,.stat-foot{color:var(--muted);font-size:.88rem}.stat-number{font-size:2rem;font-weight:750;color:var(--navy);margin:5px 0}
+.auth-wrap{min-height:65vh;display:grid;place-items:center}.auth-card{width:min(100%,460px);padding:32px}.form-control{border-color:#d7e3e8;padding:.7rem .85rem}.form-control:focus{border-color:#43b8b0;box-shadow:0 0 0 .2rem #18a99a20}
+.btn-primary{background:#176b87;border-color:#176b87}.btn-primary:hover{background:#12566d;border-color:#12566d}.page-heading{margin-bottom:20px}.section-title{font-weight:700;color:var(--navy)}
+.symptom-option{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid #dce8ec;border-radius:10px;background:#fbfdfe;cursor:pointer;height:100%;transition:.15s}.symptom-option:has(input:checked){border-color:var(--teal);background:#edfaf8}.symptom-option input{accent-color:#159d91;width:16px;height:16px}
+.insight-item{border-left:3px solid var(--teal);padding:8px 0 8px 14px;margin:15px 0}.history-mini{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #edf1f3}.history-mini:last-of-type{border:0}
+.empty-state{padding:35px 12px;text-align:center;color:var(--muted);background:#f8fbfc;border-radius:12px;margin-top:15px}.bmi-pill{background:#e8f6f5;color:#147e78;border-radius:20px;padding:5px 10px;font-weight:700}
+.table{--bs-table-bg:transparent}.table thead th{font-size:.8rem;color:#647b87;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}.footer{background:#eaf2f5;color:#607681}
+@media(max-width:576px){.hero{padding:24px!important}.auth-card{padding:24px}.panel-card{padding:17px}.stat-number{font-size:1.7rem}}

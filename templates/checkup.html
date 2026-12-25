@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}New Checkup · SmartHealth{% endblock %}
+{% block content %}<div class="page-heading"><span class="eyebrow">HEALTH CHECKUP</span><h2 class="fw-bold mt-1">Record a checkup</h2><p class="text-muted">Enter measurements and select any symptoms you are experiencing.</p></div>
+<form method="post" class="panel-card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<h5 class="section-title">Basic information</h5><div class="row g-3">
+<div class="col-sm-4"><label class="form-label">Age (years)</label><input class="form-control" type="number" name="age" min="1" max="120" required></div>
+<div class="col-sm-4"><label class="form-label">Height (cm)</label><input class="form-control" type="number" name="height" min="50" max="250" step="0.1" required></div>
+<div class="col-sm-4"><label class="form-label">Weight (kg)</label><input class="form-control" type="number" name="weight" min="2" max="400" step="0.1" required></div></div>
+<hr class="my-4"><h5 class="section-title">Symptoms</h5><p class="text-muted small">Select all that apply. You may leave this section blank.</p>
+<div class="row g-2">{% for symptom in symptoms %}<div class="col-6 col-md-4 col-lg-3"><label class="symptom-option"><input type="checkbox" name="symptoms" value="{{ symptom.id }}"><span>{{ symptom.name }}</span></label></div>{% endfor %}</div>
+<hr class="my-4"><h5 class="section-title">Optional measurements</h5><p class="text-muted small">Enter only values you have measured. Leave unknown values blank.</p>
+<div class="row g-3">
+<div class="col-md-3"><label class="form-label">Temperature (°C)</label><input class="form-control" type="number" name="temperature" min="30" max="45" step="0.1" placeholder="e.g. 36.8"></div>
+<div class="col-md-3"><label class="form-label">Heart rate (bpm)</label><input class="form-control" type="number" name="heart_rate" min="20" max="250" placeholder="e.g. 72"></div>
+<div class="col-md-3"><label class="form-label">Systolic BP (mmHg)</label><input class="form-control" type="number" name="systolic_bp" min="50" max="300" placeholder="e.g. 120"></div>
+<div class="col-md-3"><label class="form-label">Diastolic BP (mmHg)</label><input class="form-control" type="number" name="diastolic_bp" min="30" max="200" placeholder="e.g. 80"></div></div>
+<div class="alert alert-info mt-4 small">This tool provides general educational information only. It cannot diagnose an illness or determine whether a measurement is safe for you.</div>
+<button class="btn btn-primary btn-lg">Analyse and save checkup</button></form>{% endblock %}
